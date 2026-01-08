@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+    <body>
+        <h1>Rules</h1>
+
+        <h3>Add a rule</h3>
+        <form method="post">
+            <p>
+                Pattern (substring):
+                <input name="pattern" placeholder="SPOTIFY" required>
+            </p>
+
+            <p>
+                Category:
+                <input name="category" placeholder="Entertainment" required>
+            </p>
+
+            <p>
+                Merchant override (optional):
+                <input name="merchant" placeholder="Spotify">
+            </p>
+
+            <p>
+                Priority (higher runs first):
+                <input name="priority" type="number" value="0">
+            </p>
+            <button type="submit">Add rule</button>
+        </form>
+
+        <h3>Existing rules</h3>
+        {% if rules %}
+            <table border="1" cellpadding="5">
+                <tr>
+                    <th>Priority</th>
+                    <th>Pattern</th>
+                    <th>Category</th>
+                    <th>Merchant</th>
+                </tr>
+                {% for r in rules %}
+                <tr>
+                    <form method="post" action="/rules/{{ r.id }}/edit">
+                      <td>
+                        <input name="priority" type="number" value="{{ r.priority }}" style="width:60px">
+                      </td>
+                      <td>
+                        <input name="pattern" value="{{ r.pattern }}">
+                      </td>
+                      <td>
+                        <input name="category" value="{{ r.category }}">
+                      </td>
+                      <td>
+                        <input name="merchant" value="{{ r.merchant or '' }}">
+                      </td>
+                      <td>
+                        <button type="submit">Save</button>
+                    </form>
+                
+                    <form method="post" action="/rules/{{ r.id }}/delete" style="display:inline">
+                        <button type="submit">Delete</button>
+                    </form>
+                      </td>
+                  </tr>
+                  {% endfor %}
+            </table>
+        {% else %}
+            <p>No rules yet.</p>
+        {% endif %}
+
+        <p><a href="/dashboard">Back to dashboard</a></p>
+        <p><a href="/rules/apply-existing">Apply rules to existing transactions</a></p>
+    </body>
+</html>

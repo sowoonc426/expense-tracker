@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Transactions</h1>
+
+    {% if transactions %}
+      <table border="1" cellpadding="5">
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Category</th>
+        </tr>
+
+        {% for t in transactions %}
+        <tr>
+          <td>{{ t.posted_date }}</td>
+          <td>{{ t.description_raw }}</td>
+          <td>{{ t.amount }}</td>
+          <td>
+            <form method="post" action="/transactions/{{ t.id }}/update-category">
+                <select name="category">
+                <option value="">--</option>
+                <option value="Food" {% if t.category == "Food" %}selected{% endif %}>Food</option>
+                <option value="Groceries" {% if t.category == "Groceries" %}selected{% endif %}>Groceries</option>
+                <option value="Transport" {% if t.category == "Transport" %}selected{% endif %}>Transport</option>
+                <option value="Entertainment" {% if t.category == "Entertainment" %}selected{% endif %}>Entertainment</option>
+                <option value="Shopping" {% if t.category == "Shopping" %}selected{% endif %}>Shopping</option>
+                <option value="Utilities" {% if t.category == "Utilities" %}selected{% endif %}>Utilities</option>
+                <option value="Other" {% if t.category == "Other" %}selected{% endif %}>Other</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" name="create_rule">
+                    Apply to future transactions
+                </label>
+
+                <button type="submit">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+
+      </table>
+    {% else %}
+      <p>No transactions yet.</p>
+    {% endif %}
+
+    <p><a href="/dashboard">Back to dashboard</a></p>
+  </body>
+</html>
